@@ -3,7 +3,7 @@
   #3once selected click on file click on autosave option
   ##go extreame left you will see an setting icon cliock on it search for terraform. you will find terraform from hashicorp and microst install the plugin
 
-#create a file provider.tf by clcking on the plus icon and give the name copy from line 6 till 19
+#create a file provider.tf by clcking on the plus icon and give the name copy from line 7 till 19
 terraform {
   required_providers {
     azurerm = {
