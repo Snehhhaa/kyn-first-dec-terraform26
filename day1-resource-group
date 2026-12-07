@@ -2,3 +2,22 @@
   #click on file open folder select desktop create a new folder tf-project select it. 
   #3once selected click on file click on autosave option
   ##go extreame left you will see an setting icon cliock on it search for terraform. you will find terraform from hashicorp and microst install the plugin
+
+#create a file provider.tf by clcking on the plus icon and give the name copy from line 6 till 19
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "=5.0.0" #in prod do not forget to put the plugin version to avoid unexpected changes in the future
+    }
+  }
+}
+
+# Configure the Microsoft Azure Provider
+provider "azurerm" {
+  features {}
+}
+
+#then in visual studio code at the top there is three dot click on select terminal open it
+#3in the terminal give a command terraform init
+###this will create a folder .terraform inside the folder it will download the plugin
