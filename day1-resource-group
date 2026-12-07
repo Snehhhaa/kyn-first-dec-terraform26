@@ -21,3 +21,18 @@ provider "azurerm" {
 #then in visual studio code at the top there is three dot click on select terminal open it
 #3in the terminal give a command terraform init
 ###this will create a folder .terraform inside the folder it will download the plugin
+#lets create the resource group
+###create a new file resource.tf inside the file copy paste from line 26 till 29 change my name to your name
+resource "azurerm_resource_group" "myrg" {
+  name     = "gopal-rg"
+  location = "eastus"
+}
+
+
+#then do 
+terraform validate
+terraform plan
+#this terraform plan will give error in your terminal paste those windows env value 
+terraform plan
+terraform apply
+#once apply complete go to azure portal in search resource group in sub search you can see your resource group
