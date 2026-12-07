@@ -1,0 +1,4 @@
+##open visual studio code
+  #click on file open folder select desktop create a new folder tf-project select it. 
+  #3once selected click on file click on autosave option
+  ##go extreame left you will see an setting icon cliock on it search for terraform. you will find terraform from hashicorp and microst install the plugin
