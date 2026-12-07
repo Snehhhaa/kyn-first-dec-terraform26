@@ -1,0 +1,13 @@
+##you need to open powershell in admin mode then paste this script which is going to install choco pacakge manager
+  Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+  ##once you install choco close the powershell start again in admin mode
+  choco install terraform -y
+  choco install git -y
+  choco install vscode -y
+  choco install azure-cli -y
+
+  ##once all the packages installed how to verify close the powershell start again not in admin mode
+  
+  git --version
+  terraform version
+  az --version
