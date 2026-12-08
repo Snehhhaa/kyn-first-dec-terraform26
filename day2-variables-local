@@ -1,0 +1,81 @@
+#create a file generic-varaibles.tf copy from line 2 till 46 in line 5 change my name to your name
+  variable "resource_group_name" {
+  description = "this is the name of the resource group"
+  type = string
+  default = "rg-kyn-gopal"
+}
+
+variable "resource_group_location" {
+  description = "this is the location of the resource group"
+  type = string
+  default = "East US"
+}
+
+variable "vnet_name" {
+  description = "this is the name of the virtual network"
+  type = string
+  default = "kyn-vnet"
+}
+
+variable "vnet_address_space" {
+  description = "this is the address space of the virtual network"
+  type = list(string)
+  default = ["10.0.0.0/16"]
+}
+
+variable "subnet_name" {
+  description = "this is the name of the subnet"
+  type = string
+  default = "kyn-subnet"
+}
+variable "subnet_address_prefixes" {
+  description = "this is the address prefixes of the subnet"
+  type = list(string)
+  default = ["10.0.1.0/24"]
+}
+
+variable "environment" {
+  description = "this is the environment of the resource group"
+  type = string
+  default = "dev"
+}
+
+variable "business_unit" {
+  type = string
+  default = "sap"
+}
+
+#create a file local.tf copy from line 50 till 55
+  #varaibles block start with variable when we call it var.nameofthevaraibles
+locals {
+  resource_name_prefix = "${var.business_unit}-${var.environment}"
+  #if i call resource_name_prefix 
+  #sap-dev
+  #i am creating a prefix for all my resource. 
+}
+
+##go to resource.tf and delete everything copy from line 58 till 61
+  resource "azurerm_resource_group" "myrg" { #this is an reference to your resource
+  name     = "${local.resource_name_prefix}-${var.resource_group_name}" #this is the name of the resource group
+  location = var.resource_group_location
+}
+
+#go to vnet.tf delete everything copy from line 64 till 70
+  resource "azurerm_virtual_network" "web_vnet" {
+  name                = "${local.resource_name_prefix}-${var.vnet_name}"
+  location            = azurerm_resource_group.myrg.location #this vnet need a location
+  resource_group_name = azurerm_resource_group.myrg.name #this vnet required a resource group name to create the vnet inside the resource group
+  address_space       = var.vnet_address_space
+ 
+}
+
+#go to subnet.tf delete everything copy from line 73 till 78
+  resource "azurerm_subnet" "web_subnet" {
+  name                 = "${local.resource_name_prefix}-${var.subnet_name}"
+  resource_group_name  = azurerm_resource_group.myrg.name
+  virtual_network_name = azurerm_virtual_network.web_vnet.name
+  address_prefixes     = var.subnet_address_prefixes
+}
+
+###before doing terraform apply do terraform destroy then do terraform apply
+  ##then go to resource group in azure portal search for sap-dev
