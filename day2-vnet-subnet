@@ -1,0 +1,22 @@
+#create a new file vnet.tf copy from line 2 till 8 change the name to your name
+  resource "azurerm_virtual_network" "web_vnet" {
+  name                = "gopal-network"
+  location            = azurerm_resource_group.myrg.location #this vnet need a location
+  resource_group_name = azurerm_resource_group.myrg.name #this vnet required a resource group name to create the vnet inside the resource group
+  address_space       = ["10.0.0.0/16"]
+ 
+}
+
+#create a file subnet.tf copy from line 11 till 16 change my name to your name 
+  resource "azurerm_subnet" "web_subnet" {
+  name                 = "gopal-subnet"
+  resource_group_name  = azurerm_resource_group.myrg.name
+  virtual_network_name = azurerm_virtual_network.web_vnet.name
+  address_prefixes     = ["10.0.1.0/24"]
+}
+
+#the above mentioned activity need to be done in visual studio code
+  #after this do 
+  terraform plan
+  terraform apply
+  ###check the resource in created in the azure cloud by going inside your resource group
