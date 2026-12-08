@@ -1,0 +1,16 @@
+#go to local.tf file before the curly braces end copy from line 2 till 8
+  project_tags = { #project tag is name
+    environment  = var.environment #expression but expression should be in key value format
+    business_unit = var.business_unit
+    Owner = "platform-team"
+    MangedBy = "Terraform Team"
+    Finance = "Platform Team"
+    }
+
+#to call this tag go to resource.tf file before the curl braces end copy the below line and paste it
+    tags     = local.project_tags
+
+  #to call this tag go to vnet.tf file before the curl braces end copy the below line and paste it
+    tags     = local.project_tags
+
+  ##after that do terraform apply go to your resource click on it you will see all the tags
