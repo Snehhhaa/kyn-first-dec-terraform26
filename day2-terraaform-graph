@@ -1,0 +1,6 @@
+###run a command in the terraform terminal
+  terraform graph
+  ###copy the whole output from top to bottom
+  #paste it in this website 
+  https://dreampuf.github.io/GraphvizOnline/
+  ##you will get an workflow diagram for all your resource map
