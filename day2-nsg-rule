@@ -12,3 +12,30 @@ resource "azurerm_subnet_network_security_group_association" "web_nsg_associatio
   subnet_id                 = azurerm_subnet.web_subnet.id
   network_security_group_id = azurerm_network_security_group.web_nsg.id
 }
+
+#at the end of the nsg.tf file add this 
+
+
+#what will be the intial value to be provided to nsg rule priority and port number
+locals { #this local block is used for intializing the values for nsg rule priority and port number
+  web_nsg_rule = { #named ramesh
+    "110" : "22",
+    "120" : "443",
+    "130" : "80",
+    "140" : "8080"
+  }
+}
+resource "azurerm_network_security_rule" "web_nsg_rule" {
+ for_each = local.web_nsg_rule
+  name                        = "Rule_port_${each.value}" #Rule_port_22 Rule_port_443 Rule_port_80 Rule_port_8080
+  priority                    = each.key #110 120 130 140
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
+  source_port_range           = "*"
+  destination_port_range      = each.value #22 443 80 3389
+  source_address_prefix       = "*"
+  destination_address_prefix  = "*" 
+  resource_group_name         = azurerm_resource_group.myrg.name
+  network_security_group_name = azurerm_network_security_group.web_nsg.name
+}
