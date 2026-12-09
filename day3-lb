@@ -57,4 +57,14 @@ resource "azurerm_lb_rule" "web_lb_rule" {
   load_distribution              = "Default"
   idle_timeout_in_minutes          = 4
 }
-  
+  #inside the lb.tf file at the end paste this code from line 61 till 70
+resource "azurerm_network_interface_backend_address_pool_association" "backend_pool_association" {
+    for_each = var.instance #select * from instance object variable
+  network_interface_id    = azurerm_network_interface.web_nic[each.key].id
+  ip_configuration_name   = azurerm_network_interface.web_nic[each.key].ip_configuration[0].name
+  backend_address_pool_id = azurerm_lb_backend_address_pool.web_lb_backend_pool.id
+}
+
+output "lb_public_ip" {
+  value = azurerm_public_ip.lb_public_ip.ip_address
+}
