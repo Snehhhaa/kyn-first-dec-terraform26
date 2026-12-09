@@ -3,6 +3,6 @@
    public_ip_address_id          = azurerm_public_ip.web_public_ip[each.key].id
    #public_ip_address_id          = azurerm_public_ip.web_public_ip[each.key].id
   #go inside vm.tf file at the end delete the output block also
-  #then do terraform apply
-  #once you do terraform apply go to the resource group click on the vm it will not have any public ip
+  #then do terraform destroy
+  #then reapply terraform apply go to the resource group click on the vm it will not have any public ip
   
