@@ -36,3 +36,4 @@
   4. go inside your resource group sap-dev-rg-kyn-yourname
   5. once inside your resource group click on windows machine at the top click on connect download the rdp file
   6. login to the windows machine
+7. go to nsg.tf file change port 8080 to 3389 then do terraform apply
