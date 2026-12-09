@@ -1,0 +1,106 @@
+#cresate a new file instance-object-varaibles.tf copy from line 2 till 26
+  variable "instance" {
+  description = "configuration for multiple azure vm and their subnets"
+  type = map(object({
+    subnet_name = string
+    subnet_address_prefix = string
+    zone = string
+    vm_size = string
+  }))
+
+default = {
+    vm1 = { #ramesh
+      subnet_name = "web-subnet1"
+      subnet_address_prefix = "10.0.1.0/24"
+      zone = "1"
+      vm_size = "Standard_D2als_v6" #amd
+    }
+     vm2 = { #noor
+      subnet_name = "web-subnet2"
+      subnet_address_prefix = "10.0.2.0/24"
+      zone = "2"
+      vm_size = "Standard_D2ls_v6" #intel
+    }
+   
+ }
+}
+
+#go inside subnet.tf file select everything and delete copy from line 29 till 36 and paste inside subnet.tf
+  resource "azurerm_subnet" "web_subnet" {
+  for_each = var.instance #select * from instance object variable
+  name                 = "${local.resource_name_prefix}-${each.value.subnet_name}"
+  resource_group_name  = azurerm_resource_group.myrg.name
+  virtual_network_name = azurerm_virtual_network.web_vnet.name
+  address_prefixes     = [each.value.subnet_address_prefix] #select from instance where subnet_address_prefix = "
+}
+
+#go inside publicip.tf file select everything and deelte copy from line 39 till 47 and paste it
+
+resource "azurerm_public_ip" "web_public_ip" {
+    for_each = var.instance #select * from instance object variable
+  name                = "${local.resource_name_prefix}-${each.key}-public-ip"
+  location            = azurerm_resource_group.myrg.location #this public ip need a location
+  resource_group_name = azurerm_resource_group.myrg.name     #this public ip required a resource group name to create the public ip inside the resource group
+  allocation_method   = "Static"
+  sku                 = "Standard"
+  tags                = local.project_tags
+}
+#go inside nic.tf delete everything copy from line 49 till 66 and paste it
+  resource "azurerm_network_interface" "web_nic" {
+    for_each = var.instance #select * from instance #ramesh noor
+  name                = "${local.resource_name_prefix}-${each.key}-nic"
+  #"${local.resource_name_prefix}-ramesh-nic"
+   #"${local.resource_name_prefix}-noor-nic"
+  location            = azurerm_resource_group.myrg.location #this nic need a location
+  resource_group_name = azurerm_resource_group.myrg.name     #this nic required a resource group name to create the nic inside the resource group
+
+  ip_configuration {
+    name                          = "${each.key}-ipconfig" #ramesh noor
+    
+    subnet_id                     = azurerm_subnet.web_subnet[each.key].id
+    private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = azurerm_public_ip.web_public_ip[each.key].id
+  }
+
+  tags = local.project_tags
+}
+#go to vm.tf delete everything and copy from line  68 till 104
+  resource "azurerm_linux_virtual_machine" "web_vm" {
+    for_each = var.instance #select * from instance object variable
+  name                = "${local.resource_name_prefix}-${each.key}-webvm"
+  location            = azurerm_resource_group.myrg.location #this vnet need a location
+  resource_group_name = azurerm_resource_group.myrg.name   
+  size                = each.value.vm_size #get the vm size from instance object variable
+  #each.value.vm_size 
+  zone                = each.value.zone #get the vm zone from instance object variable
+  admin_username      = "azureuser"
+  network_interface_ids = [
+    azurerm_network_interface.web_nic[each.key].id,
+  ]
+
+  admin_ssh_key {
+    username   = "azureuser"
+    public_key = file("${path.module}/ssh-keys/terraform-azure.pem.pub")
+  }
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "ubuntu-24_04-lts"
+    sku       = "ubuntu-pro"
+    version   = "latest"
+  }
+  custom_data = filebase64("${path.module}/app.sh")
+}
+
+output "web_vm_public_ip" {
+  value = {
+    for key, ip in azurerm_public_ip.web_public_ip : key => ip.ip_address
+  }
+}
+
+#then do terraform apply go tou your resource group yoiur will see two vm
