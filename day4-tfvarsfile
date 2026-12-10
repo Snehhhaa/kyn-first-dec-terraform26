@@ -22,7 +22,7 @@ instance = {
   ###this will overwrite your existing varaibles
   ##now go inside your resource group check how many virtual machine are created 
 #create a new file prod.tfvars copy from 26 till 46
-#inside dev.tfvars file we have provided all the variable name and value against those variables
+
 resource_group_name = "rg-kyn-gopal"
 resource_group_location = "East US"
 vnet_name = "kyn-vnet"
