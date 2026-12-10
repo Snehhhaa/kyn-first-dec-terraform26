@@ -1,0 +1,27 @@
+#lets create dev and prod env using terraform workspace
+#the below command will show all the workspace related command
+terraform workspace         
+  #this will show you are in which workspace current no workspace is there it  will show you are in default
+terraform workspace show 
+  #we will create a new workspace called as dev
+terraform workspace new dev        
+  #workspace list will show the new workspace is created called as dev
+ terraform workspace list                
+  #lets apply the workspace dev
+terraform apply --var-file=dev.tfvars     
+  #exercise
+  1. go to the resource group you will see a dev workspace with your name go inside the same you will see single vm
+terraform workspace list  
+  #lets create the prod workspace
+terraform workspace new prod                                                                          
+terraform workspace list                                                                              
+#now this will create teh prod workspace                                                             
+terraform apply --var-file=prod.tfvars   
+  #once applioed check inside your resource group you have two instances 
+  terraform workspace list    
+  #once confiremed lets delete the workspace
+  46 terraform destroy --var-file=prod.tfvars                                                              
+  47 terraform workspace list                                                                              
+  48 terraform workspace select dev                                                                        
+  49 terraform workspace list                                                                              
+  50 terraform destroy --var-file=dev.tfvars   
