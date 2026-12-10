@@ -14,4 +14,7 @@
     key = "terraform.tfstate" #this is the name of the state file which will be created in the container
   }
 }
-#then do terraform apply
+#then do terraform init
+terraform validate
+terraform plan
+terraform apply
