@@ -1,0 +1,17 @@
+##first we need to destroy all the resource
+  terraform destroy
+  ###next delete this files and folder
+  .terraform
+  terraform.tfstate
+  terraform.tfstate.backup
+  ###once delete all this file 
+  ##create a new file backend.tf and copy from line 9 till 16
+   terraform {
+  backend "azurerm" {
+    resource_group_name = "value" #in value put the storage account rg name
+    storage_account_name = "value" #in value replace it with storage account name
+    container_name = "tfstate" #replace it with the container we have created tfstate
+    key = "terraform.tfstate" #this is the name of the state file which will be created in the container
+  }
+}
+#then do terraform apply
