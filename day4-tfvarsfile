@@ -21,3 +21,30 @@ instance = {
   terraform apply --var-file=dev.tfvars
   ###this will overwrite your existing varaibles
   ##now go inside your resource group check how many virtual machine are created 
+#create a new file prod.tfvars copy from 26 till 46
+#inside dev.tfvars file we have provided all the variable name and value against those variables
+resource_group_name = "rg-kyn-gopal"
+resource_group_location = "East US"
+vnet_name = "kyn-vnet"
+vnet_address_space = ["10.0.0.0/16"]
+environment = "prod"
+business_unit = "sap"
+
+instance = {
+  vm1 = {
+    subnet_name           = "web-subnet-1"
+    subnet_address_prefix = "10.0.1.0/24"
+    zone                  = "1"
+    vm_size               = "Standard_D2als_v6" # AMD
+  }
+  vm2 = {
+    subnet_name           = "web-subnet-2"
+    subnet_address_prefix = "10.0.2.0/24"
+    zone                  = "2"
+    vm_size               = "Standard_D2ls_v6" # AMD
+  }
+}
+
+#they try to do 
+terraform apply --var-file=prod.tfvars
+##this will try to terminate the previous dev environment completely then try to create the prod environment
